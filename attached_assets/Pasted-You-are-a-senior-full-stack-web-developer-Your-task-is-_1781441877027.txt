@@ -1,0 +1,335 @@
+You are a senior full-stack web developer.
+
+Your task is to build a complete, clean, beginner-friendly web application for a Vietnamese hackathon.
+
+IMPORTANT:
+
+* Write production-quality code.
+* Keep the code simple and understandable.
+* Do NOT use React, Vue, Angular, Svelte, Bootstrap, jQuery, or any other framework.
+* Use only:
+
+  * HTML
+  * CSS (or Tailwind via CDN if desired)
+  * Vanilla JavaScript
+  * Python Flask backend
+* Separate HTML, CSS, JS, and Python into different files.
+* Comment important sections.
+* Keep variable names and function names in English.
+
+---
+
+## PROJECT
+
+The website is called:
+
+ScamCheck AI
+
+Purpose:
+
+Users paste or dictate a suspicious Vietnamese message.
+
+The backend sends it to Gemini.
+
+Gemini returns JSON.
+
+The website displays the analysis in a clean, easy-to-read way.
+
+---
+
+## FILES
+
+Generate an organized project.
+
+Example:
+
+app.py
+
+requirements.txt
+
+templates/
+index.html
+
+static/
+style.css
+script.js
+
+history.json (optional if needed)
+
+---
+
+## BACKEND
+
+Use Flask.
+
+Create these routes.
+
+GET /
+
+Returns the homepage.
+
+POST /analyze
+
+Input JSON:
+
+{
+"message": "..."
+}
+
+The backend should:
+
+1. Read Scamadviser.txt.
+
+2. Append the user's message to the prompt.
+
+3. Call Gemini.
+
+The Gemini API call already exists and should be wrapped inside a function.
+
+Example:
+
+analyze_message(message)
+
+returns
+
+response.text
+
+Do NOT rewrite my scam-analysis prompt.
+
+Just load it from Scamadviser.txt.
+
+Return Gemini's JSON directly to the frontend.
+
+Handle errors gracefully.
+
+---
+
+## FRONTEND
+
+Single-page design.
+
+Modern.
+
+Friendly.
+
+Very easy to read.
+
+Designed for people aged 45+ using an iPhone.
+
+Requirements:
+
+Large fonts.
+
+High contrast.
+
+Large buttons.
+
+Rounded corners.
+
+Simple layout.
+
+No clutter.
+
+---
+
+## TOP SECTION
+
+Large title:
+
+ScamCheck AI
+
+Subtitle:
+
+"Kiểm tra tin nhắn có phải lừa đảo hay không"
+
+---
+
+## INPUT
+
+Large textarea.
+
+Placeholder:
+
+"Dán nội dung tin nhắn vào đây..."
+
+---
+
+## VOICE BUTTON
+
+Next to the textbox place a microphone button.
+
+IMPORTANT:
+
+DO NOT implement speech recognition.
+
+Only create:
+
+<button id="voiceButton">
+
+with a microphone icon.
+
+Leave a comment:
+
+// Voice recognition will be added later.
+
+Clicking it should do nothing for now.
+
+---
+
+## ANALYZE BUTTON
+
+Large primary button:
+
+"Phân tích"
+
+When clicked:
+
+Disable button.
+
+Show loading spinner.
+
+Send AJAX request to Flask.
+
+Receive JSON.
+
+Re-enable button.
+
+---
+
+## RESULT CARD
+
+Display:
+
+Risk percentage
+
+Large progress bar
+
+Risk level
+
+Summary
+
+Reasons
+
+Evidence
+
+Recommended actions
+
+Use colors:
+
+Green
+
+Yellow
+
+Orange
+
+Red
+
+depending on risk.
+
+Do NOT hardcode results.
+
+Use returned JSON.
+
+
+
+---
+
+## HISTORY
+
+Store the latest 10 analyses.
+
+Use browser localStorage.
+
+Each history item stores:
+
+timestamp
+
+original message
+
+Gemini JSON response
+
+No additional API calls.
+
+History sidebar:
+
+Latest 10 messages.
+
+Clicking one reloads the stored result.
+
+No Gemini request.
+
+---
+
+## RESPONSIVE
+
+Must work well on:
+
+Desktop
+
+Android
+
+iPhone
+
+Especially iPhone.
+
+---
+
+## ACCESSIBILITY
+
+Large touch targets.
+
+Keyboard accessible.
+
+Good contrast.
+
+Readable fonts.
+
+---
+
+## ERRORS
+
+If backend fails:
+
+Show friendly error.
+
+If JSON parsing fails:
+
+Show error.
+
+If message is empty:
+
+Show validation message.
+
+---
+
+## CODE QUALITY
+
+Avoid duplicate code.
+
+Split JavaScript into functions.
+
+Keep CSS organized.
+
+Comment important logic.
+
+---
+
+## OUTPUT
+
+Generate every required file completely.
+
+Do not omit code.
+
+Do not leave placeholders like:
+
+// TODO
+
+except for the microphone implementation.
+
+The project should run immediately after:
+
+pip install -r requirements.txt
+
+python app.py
+
+with only the Gemini API key and Scamadviser.txt added by me.
